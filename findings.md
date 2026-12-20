@@ -1,5 +1,6 @@
 # 調査知見
 
+- 2026-12-20: TypeScript 7.1.2とBun 1.5.0へ移行し、ESLintをBunネイティブlintへ置換した。native formatを追加し、native lint／format・型検査・35件Vitest・build・監査が成功した。
 - ルート `tsconfig.json` は参照だけなので `tsc --noEmit` 単体ではソースを検査しない。`bun run type-check` のbuild modeでnode/web両方を確認する。
 - Electron配布は `bun run build` だけで終えず、`bun x --no-install electron-builder` で生成した `app.asar`、インストーラー、main/preload/renderer接続、`latest.yml` の版・サイズ・SHA-512を照合する。起動確認は隔離userDataと `DISABLE_UPDATER=true` を使う。
 - `npx electron-builder` はBun用overridesをnpm規則で評価して `EOVERRIDE` になった。既存タグを動かさず、mainのworkflow修正後に `release_tag` で復旧する。

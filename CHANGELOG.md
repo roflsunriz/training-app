@@ -8,9 +8,9 @@
 
 - READMEでfindings.mdへの案内に置き換わっていた本文を復元し、構成・開発・検証の説明をREADMEから直接読めるようにした。移動後のREADME更新は保持した。
 
-
 ### Changed
 
+- TypeScriptを7.1系、Bunを1.5.0へ更新し、ESLintをBunネイティブlintへ移行した。Bunネイティブformatterを追加し、依存監査の修正版をlockfileへ反映した。
 - GitHub Actions の月間利用時間を抑えるため、Dependabot version update と自動マージを毎週・即時処理から毎月28日（Asia/Tokyo）の月末一括処理へ変更した。
 
 - 同じ参照の古いCIを取り消し、Bun依存キャッシュを再利用してWindows検証の待ち時間を短縮した。
@@ -30,7 +30,6 @@
 
 ### Changed
 
-
 - 共通指針と固有の知見を区別して参照できるよう、AGENTS・READMEなどの実現手段、例外と調査知見を `findings.md` へ分離し、着手前の全文確認と更新先を統一した。
 - 保存データの検証をZod 4へ移行し、日時検証とエラー整形を現行APIへ更新した。
 - Open PR #14〜#19の依存更新を統合し、ESLint 10、React Hooks 7、Node型定義26、setup-node 7.1へ移行した。Viteの実効版を8.3.4へ揃え、Electron 44.7.2、React 19.3.1、React Router 8.4、electron-vite 6など互換性のある依存更新も適用した。
@@ -42,6 +41,7 @@
 - Dependabot PR #2・#4・#5・#6 を取り込み、Electron 44.4.3、react-dom系、eslint-plugin-react-refresh 0.5.7、@eslint/js 10.0.1 へ更新した。devDependenciesの引き上げが `overrides` の固定版に打ち消されないよう、Electron のピンも 44.4.3 へ揃えた。
 - Dependabot PR #7・#8・#10・#11 を統合し、Vite 8.3.1、React と @types/react 19.3.0、Zustand 5.0.15、Electron 44.4.5 へ更新した。
 - TypeScript を 5.9.3 から 6.0.3 へ更新した。Dependabot 提案の 7.0.2 は typescript-eslint 8.x が未対応で lint が失敗するため見送り、対応版が出たら再提案時に移行する。TS6 の既定で検査対象になった CSS の副作用importを解決するため、`vite/client` 型参照を追加した。
+
 ### Fixed
 
 - 配布時に更新後のelectron-builderが使われるよう、app-builder-libと関連パッケージの解決版を揃えた。

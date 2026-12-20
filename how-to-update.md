@@ -2,7 +2,6 @@
 
 作業前に [findings.md](findings.md) を全文読み、固有の環境・ツール・例外条件を確認する。以下は更新と復旧の手順の正本とする。
 
-
 ## 開発・依存更新
 
 Node.jsは `package.json` のengines、BunはCI・Release定義のバージョンを使用します。ユーザーデータの `progress.json` をバックアップし、作業ツリーの既存変更を確認してから更新します。
@@ -19,7 +18,7 @@ bun run build
 
 Dependabotを含め依存を変更するときは、先に `bun install` で `bun.lock` を再生成し、package.jsonとロックの両方をレビューします。CIの `--frozen-lockfile` を外して不整合を回避しないでください。更新対象のリリースノートとNode/Viteの互換要件も確認します。
 
-現在の開発環境はESLint 10の要件に合わせてNode.js 22.13以降を使用します。Vite 8では対応するReactプラグイン6を使用します。監査上のoverridesを変更する場合は、間接依存を含む監査0件と全検証を確認します。
+現在の開発環境はNode.js 22.13以降とBun 1.5.0を使用します。Vite 8では対応するReactプラグイン6を使用し、lintとformatはBunネイティブ機能で確認します。監査上のoverridesを変更する場合は、間接依存を含む監査0件と全検証を確認します。
 
 ## リリース
 
@@ -36,8 +35,6 @@ Dependabotを含め依存を変更するときは、先に `bun install` で `bu
 依存更新に問題がある場合は、package.jsonとbun.lockを同じコミット単位でrevertし、依存を再導入して上記検証を実行します。ユーザーデータは削除しません。公開済みタグの付け替えは避け、配布済みの不具合は新しいパッチバージョンで修正します。
 
 ## Dependabot PR の更新
-
-
 
 Dependabot version update は毎月28日00:00、検証済み PR の自動マージは同日18:00（いずれも `Asia/Tokyo`）にまとめます。28日より前に自動マージせず、現在の head SHA と全 PR チェックを月末処理で再確認します。
 前提は `.github/dependabot.yml` と PR 用 CI（CI）です。更新 PR の head SHA と `gh pr checks <PR番号>` の結果を確認してください。patch／minor は全チェック成功後に自動取り込みされます。初回 CI 失敗は failed jobs のみを 1 回再実行し、再失敗時は `bun.lock` の再生成を試み、修復後の CI を再実行します。変更がない場合や再度失敗した場合は PR を残します。

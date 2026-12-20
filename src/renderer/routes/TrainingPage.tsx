@@ -1,43 +1,43 @@
-import { useState, useCallback } from 'react'
-import { useNavigate } from 'react-router'
-import { useAppStore } from '../stores/appStore'
-import { ExerciseCard } from '../components/ExerciseCard'
-import { ExerciseDetailModal } from '../components/ExerciseDetailModal'
-import { ConfirmDialog } from '../components/ConfirmDialog'
-import { SafetyAlert } from '../components/SafetyAlert'
-import { getTodaySession } from '../features/training/rotationLogic'
-import { generateId, toISOString } from '../utils/date'
-import type { Exercise, SessionLog } from '../../types/domain'
+import { useState, useCallback } from "react";
+import { useNavigate } from "react-router";
+import { useAppStore } from "../stores/appStore";
+import { ExerciseCard } from "../components/ExerciseCard";
+import { ExerciseDetailModal } from "../components/ExerciseDetailModal";
+import { ConfirmDialog } from "../components/ConfirmDialog";
+import { SafetyAlert } from "../components/SafetyAlert";
+import { getTodaySession } from "../features/training/rotationLogic";
+import { generateId, toISOString } from "../utils/date";
+import type { Exercise, SessionLog } from "../../types/domain";
 
 export function TrainingPage(): React.JSX.Element {
-  const navigate = useNavigate()
-  const currentStage = useAppStore((s) => s.currentStage)
-  const logs = useAppStore((s) => s.logs)
-  const completeSession = useAppStore((s) => s.completeSession)
-  const showSafetyReminder = useAppStore((s) => s.showSafetyReminder)
+  const navigate = useNavigate();
+  const currentStage = useAppStore((s) => s.currentStage);
+  const logs = useAppStore((s) => s.logs);
+  const completeSession = useAppStore((s) => s.completeSession);
+  const showSafetyReminder = useAppStore((s) => s.showSafetyReminder);
 
-  const session = getTodaySession(currentStage, logs)
-  const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set())
-  const [painReported, setPainReported] = useState(false)
-  const [notes, setNotes] = useState('')
-  const [detailExercise, setDetailExercise] = useState<Exercise | null>(null)
-  const [showIncompleteWarning, setShowIncompleteWarning] = useState(false)
+  const session = getTodaySession(currentStage, logs);
+  const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
+  const [painReported, setPainReported] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [detailExercise, setDetailExercise] = useState<Exercise | null>(null);
+  const [showIncompleteWarning, setShowIncompleteWarning] = useState(false);
 
   const toggleCheck = useCallback((exerciseId: string) => {
     setCheckedIds((prev) => {
-      const next = new Set(prev)
+      const next = new Set(prev);
       if (next.has(exerciseId)) {
-        next.delete(exerciseId)
+        next.delete(exerciseId);
       } else {
-        next.add(exerciseId)
+        next.add(exerciseId);
       }
-      return next
-    })
-  }, [])
+      return next;
+    });
+  }, []);
 
   const doComplete = useCallback(async () => {
-    if (!session) return
-    const trimmedNotes = notes.trim()
+    if (!session) return;
+    const trimmedNotes = notes.trim();
     const log: SessionLog = {
       id: generateId(),
       completedAt: toISOString(),
@@ -46,34 +46,36 @@ export function TrainingPage(): React.JSX.Element {
       completedExerciseIds: [...checkedIds],
       painReported,
       ...(trimmedNotes ? { notes: trimmedNotes } : {}),
-    }
-    await completeSession(log)
-    void navigate('/')
-  }, [session, checkedIds, painReported, notes, completeSession, navigate])
+    };
+    await completeSession(log);
+    void navigate("/");
+  }, [session, checkedIds, painReported, notes, completeSession, navigate]);
 
   const handleComplete = useCallback(() => {
-    if (!session) return
-    const allChecked = session.exercises.every((ex) => checkedIds.has(ex.id))
+    if (!session) return;
+    const allChecked = session.exercises.every((ex) => checkedIds.has(ex.id));
     if (!allChecked) {
-      setShowIncompleteWarning(true)
-      return
+      setShowIncompleteWarning(true);
+      return;
     }
-    void doComplete()
-  }, [session, checkedIds, doComplete])
+    void doComplete();
+  }, [session, checkedIds, doComplete]);
 
   if (!session) {
     return (
       <div className="mx-auto max-w-md py-8 text-center">
         <p className="text-stone-500">セッションが見つかりません</p>
         <button
-          onClick={() => { void navigate('/') }}
+          onClick={() => {
+            void navigate("/");
+          }}
           className="mt-4 text-sm text-emerald-600 hover:text-emerald-700"
           type="button"
         >
           ホームに戻る
         </button>
       </div>
-    )
+    );
   }
 
   return (
@@ -93,8 +95,12 @@ export function TrainingPage(): React.JSX.Element {
             key={exercise.id}
             exercise={exercise}
             checked={checkedIds.has(exercise.id)}
-            onToggle={() => { toggleCheck(exercise.id) }}
-            onShowDetail={() => { setDetailExercise(exercise) }}
+            onToggle={() => {
+              toggleCheck(exercise.id);
+            }}
+            onShowDetail={() => {
+              setDetailExercise(exercise);
+            }}
           />
         ))}
       </div>
@@ -104,7 +110,9 @@ export function TrainingPage(): React.JSX.Element {
           <input
             type="checkbox"
             checked={painReported}
-            onChange={(e) => { setPainReported(e.target.checked) }}
+            onChange={(e) => {
+              setPainReported(e.target.checked);
+            }}
             className="size-5 rounded border-stone-300 text-amber-500 focus:ring-amber-400"
           />
           <span className="text-sm text-stone-600">
@@ -119,7 +127,9 @@ export function TrainingPage(): React.JSX.Element {
           <textarea
             id="session-notes"
             value={notes}
-            onChange={(e) => { setNotes(e.target.value) }}
+            onChange={(e) => {
+              setNotes(e.target.value);
+            }}
             className="mt-1 w-full rounded-lg border border-stone-300 p-2 text-sm focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400"
             rows={2}
             placeholder="気づいたことがあれば記録できます"
@@ -137,7 +147,9 @@ export function TrainingPage(): React.JSX.Element {
 
       <ExerciseDetailModal
         exercise={detailExercise}
-        onClose={() => { setDetailExercise(null) }}
+        onClose={() => {
+          setDetailExercise(null);
+        }}
       />
 
       <ConfirmDialog
@@ -147,11 +159,13 @@ export function TrainingPage(): React.JSX.Element {
         confirmLabel="完了する"
         cancelLabel="戻る"
         onConfirm={() => {
-          setShowIncompleteWarning(false)
-          void doComplete()
+          setShowIncompleteWarning(false);
+          void doComplete();
         }}
-        onCancel={() => { setShowIncompleteWarning(false) }}
+        onCancel={() => {
+          setShowIncompleteWarning(false);
+        }}
       />
     </div>
-  )
+  );
 }

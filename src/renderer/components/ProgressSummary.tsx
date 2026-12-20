@@ -1,22 +1,22 @@
-import type { SessionLog, StageId } from '../../types/domain'
+import type { SessionLog, StageId } from "../../types/domain";
 import {
   getSessionCountForStage,
   getSessionCountByType,
-} from '../features/training/rotationLogic'
-import { getStageName } from '../utils/format'
+} from "../features/training/rotationLogic";
+import { getStageName } from "../utils/format";
 
 interface ProgressSummaryProps {
-  readonly logs: readonly SessionLog[]
-  readonly currentStage: StageId
+  readonly logs: readonly SessionLog[];
+  readonly currentStage: StageId;
 }
 
 export function ProgressSummary({
   logs,
   currentStage,
 }: ProgressSummaryProps): React.JSX.Element {
-  const stageCount = getSessionCountForStage(logs, currentStage)
-  const aCount = getSessionCountByType(logs, currentStage, 'A')
-  const bCount = getSessionCountByType(logs, currentStage, 'B')
+  const stageCount = getSessionCountForStage(logs, currentStage);
+  const aCount = getSessionCountByType(logs, currentStage, "A");
+  const bCount = getSessionCountByType(logs, currentStage, "B");
 
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-5">
@@ -45,10 +45,12 @@ export function ProgressSummary({
         <div className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100">
           <div
             className="h-full rounded-full bg-emerald-400 transition-all"
-            style={{ width: `${String(Math.min((stageCount / 6) * 100, 100))}%` }}
+            style={{
+              width: `${String(Math.min((stageCount / 6) * 100, 100))}%`,
+            }}
           />
         </div>
       </div>
     </div>
-  )
+  );
 }

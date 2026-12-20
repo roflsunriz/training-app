@@ -1,12 +1,12 @@
-import type { Exercise } from '../../types/domain'
-import { formatPrescription } from '../utils/format'
-import { ExerciseIllustration } from './ExerciseIllustration'
+import type { Exercise } from "../../types/domain";
+import { formatPrescription } from "../utils/format";
+import { ExerciseIllustration } from "./ExerciseIllustration";
 
 interface ExerciseCardProps {
-  readonly exercise: Exercise
-  readonly checked: boolean
-  readonly onToggle: () => void
-  readonly onShowDetail: () => void
+  readonly exercise: Exercise;
+  readonly checked: boolean;
+  readonly onToggle: () => void;
+  readonly onShowDetail: () => void;
 }
 
 export function ExerciseCard({
@@ -19,8 +19,8 @@ export function ExerciseCard({
     <div
       className={`rounded-lg border p-4 transition-colors ${
         checked
-          ? 'border-emerald-200 bg-emerald-50'
-          : 'border-stone-200 bg-white'
+          ? "border-emerald-200 bg-emerald-50"
+          : "border-stone-200 bg-white"
       }`}
     >
       <div className="flex items-start gap-3">
@@ -36,14 +36,14 @@ export function ExerciseCard({
         <div className="shrink-0 pt-0.5">
           <ExerciseIllustration
             exerciseId={exercise.id}
-            className={`h-10 w-16 ${checked ? 'text-emerald-400' : 'text-stone-300'}`}
+            className={`h-10 w-16 ${checked ? "text-emerald-400" : "text-stone-300"}`}
           />
         </div>
         <div className="flex-1">
           <div className="flex items-center justify-between">
             <h4
               className={`font-medium ${
-                checked ? 'text-emerald-700' : 'text-stone-800'
+                checked ? "text-emerald-700" : "text-stone-800"
               }`}
             >
               {exercise.name}
@@ -61,12 +61,10 @@ export function ExerciseCard({
             {formatPrescription(exercise.prescription)}
           </p>
           {exercise.tips[0] ? (
-            <p className="mt-1 text-xs text-stone-400">
-              💡 {exercise.tips[0]}
-            </p>
+            <p className="mt-1 text-xs text-stone-400">💡 {exercise.tips[0]}</p>
           ) : null}
         </div>
       </div>
     </div>
-  )
+  );
 }

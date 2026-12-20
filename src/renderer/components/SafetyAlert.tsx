@@ -1,8 +1,10 @@
 interface SafetyAlertProps {
-  readonly onDismiss?: () => void
+  readonly onDismiss?: () => void;
 }
 
-export function SafetyAlert({ onDismiss }: SafetyAlertProps): React.JSX.Element {
+export function SafetyAlert({
+  onDismiss,
+}: SafetyAlertProps): React.JSX.Element {
   return (
     <div
       className="rounded-lg border border-amber-200 bg-amber-50 p-4"
@@ -32,5 +34,5 @@ export function SafetyAlert({ onDismiss }: SafetyAlertProps): React.JSX.Element 
         ) : null}
       </div>
     </div>
-  )
+  );
 }

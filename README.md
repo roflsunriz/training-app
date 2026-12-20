@@ -16,7 +16,6 @@
 
 GitHub Releases を利用した自動更新に対応しています。
 
-
 ## データ保存場所
 
 ユーザーデータは Electron の `userData` ディレクトリに保存されます。Windowsでの保存先は次のとおりです。

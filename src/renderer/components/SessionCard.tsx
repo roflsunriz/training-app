@@ -1,9 +1,9 @@
-import type { TrainingSession } from '../../types/domain'
-import { formatPrescription } from '../utils/format'
+import type { TrainingSession } from "../../types/domain";
+import { formatPrescription } from "../utils/format";
 
 interface SessionCardProps {
-  readonly session: TrainingSession
-  readonly onStart: () => void
+  readonly session: TrainingSession;
+  readonly onStart: () => void;
 }
 
 export function SessionCard({
@@ -41,5 +41,5 @@ export function SessionCard({
         このメニューを開始する
       </button>
     </div>
-  )
+  );
 }

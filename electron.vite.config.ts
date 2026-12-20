@@ -1,7 +1,7 @@
-import { defineConfig } from 'electron-vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { resolve } from 'path'
+import { defineConfig } from "electron-vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { resolve } from "path";
 
 export default defineConfig({
   main: {
@@ -13,10 +13,10 @@ export default defineConfig({
   renderer: {
     resolve: {
       alias: {
-        '@': resolve('src/renderer'),
-        '@types': resolve('src/types'),
+        "@": resolve("src/renderer"),
+        "@types": resolve("src/types"),
       },
     },
     plugins: [tailwindcss(), react()],
   },
-})
+});

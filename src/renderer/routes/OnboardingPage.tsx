@@ -1,22 +1,20 @@
-import { useNavigate } from 'react-router'
-import { useAppStore } from '../stores/appStore'
+import { useNavigate } from "react-router";
+import { useAppStore } from "../stores/appStore";
 
 export function OnboardingPage(): React.JSX.Element {
-  const navigate = useNavigate()
-  const completeOnboarding = useAppStore((s) => s.completeOnboarding)
+  const navigate = useNavigate();
+  const completeOnboarding = useAppStore((s) => s.completeOnboarding);
 
   const handleStart = (): void => {
     void completeOnboarding().then(() => {
-      void navigate('/')
-    })
-  }
+      void navigate("/");
+    });
+  };
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-stone-50 px-6">
       <div className="w-full max-w-md space-y-6 text-center">
-        <h1 className="text-3xl font-bold text-stone-800">
-          腹筋トレーニング
-        </h1>
+        <h1 className="text-3xl font-bold text-stone-800">腹筋トレーニング</h1>
         <p className="text-stone-600">
           腹筋が弱くて何から始めればいいかわからない——
           <br />
@@ -30,25 +28,36 @@ export function OnboardingPage(): React.JSX.Element {
             </h2>
             <ul className="mt-2 space-y-2 text-sm text-stone-600">
               <li className="flex items-start gap-2">
-                <span className="text-emerald-500" aria-hidden="true">✓</span>
+                <span className="text-emerald-500" aria-hidden="true">
+                  ✓
+                </span>
                 <span>最小負荷から無理なく始められるメニュー</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-500" aria-hidden="true">✓</span>
+                <span className="text-emerald-500" aria-hidden="true">
+                  ✓
+                </span>
                 <span>1回10〜15分で完了する短時間プログラム</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-500" aria-hidden="true">✓</span>
+                <span className="text-emerald-500" aria-hidden="true">
+                  ✓
+                </span>
                 <span>段階的にステップアップできる3段階構成</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-500" aria-hidden="true">✓</span>
+                <span className="text-emerald-500" aria-hidden="true">
+                  ✓
+                </span>
                 <span>進捗を記録して成果を可視化</span>
               </li>
             </ul>
           </div>
 
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4" role="alert">
+          <div
+            className="rounded-lg border border-amber-200 bg-amber-50 p-4"
+            role="alert"
+          >
             <p className="text-sm font-medium text-amber-800">ご注意ください</p>
             <ul className="mt-1 space-y-1 text-sm text-amber-700">
               <li>このアプリは医療用途ではありません</li>
@@ -67,5 +76,5 @@ export function OnboardingPage(): React.JSX.Element {
         </button>
       </div>
     </div>
-  )
+  );
 }

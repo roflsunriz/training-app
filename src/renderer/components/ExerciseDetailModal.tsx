@@ -1,30 +1,30 @@
-import { useEffect, useRef } from 'react'
-import type { Exercise } from '../../types/domain'
-import { formatPrescription } from '../utils/format'
-import { ExerciseIllustration } from './ExerciseIllustration'
+import { useEffect, useRef } from "react";
+import type { Exercise } from "../../types/domain";
+import { formatPrescription } from "../utils/format";
+import { ExerciseIllustration } from "./ExerciseIllustration";
 
 interface ExerciseDetailModalProps {
-  readonly exercise: Exercise | null
-  readonly onClose: () => void
+  readonly exercise: Exercise | null;
+  readonly onClose: () => void;
 }
 
 export function ExerciseDetailModal({
   exercise,
   onClose,
 }: ExerciseDetailModalProps): React.JSX.Element | null {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
+    const dialog = dialogRef.current;
+    if (!dialog) return;
     if (exercise && !dialog.open) {
-      dialog.showModal()
+      dialog.showModal();
     } else if (!exercise && dialog.open) {
-      dialog.close()
+      dialog.close();
     }
-  }, [exercise])
+  }, [exercise]);
 
-  if (!exercise) return null
+  if (!exercise) return null;
 
   return (
     <dialog
@@ -128,5 +128,5 @@ export function ExerciseDetailModal({
         </button>
       </div>
     </dialog>
-  )
+  );
 }

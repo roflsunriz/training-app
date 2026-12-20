@@ -1,8 +1,8 @@
-import { z } from 'zod'
+import { z } from "zod";
 
-const stageIdSchema = z.enum(['stage1', 'stage2', 'stage3'])
+const stageIdSchema = z.enum(["stage1", "stage2", "stage3"]);
 
-const sessionTypeSchema = z.enum(['A', 'B'])
+const sessionTypeSchema = z.enum(["A", "B"]);
 
 export const sessionLogSchema = z.object({
   id: z.string().min(1),
@@ -12,7 +12,7 @@ export const sessionLogSchema = z.object({
   completedExerciseIds: z.array(z.string()),
   painReported: z.boolean(),
   notes: z.string().optional(),
-})
+});
 
 export const progressStateSchema = z.object({
   currentStage: stageIdSchema,
@@ -21,15 +21,20 @@ export const progressStateSchema = z.object({
   preferredSessionRotation: sessionTypeSchema,
   showSafetyReminder: z.boolean(),
   displayName: z.string(),
-})
+});
 
-export type ValidatedProgressState = z.infer<typeof progressStateSchema>
+export type ValidatedProgressState = z.infer<typeof progressStateSchema>;
 
-export function validateProgressState(data: unknown): ValidatedProgressState | null {
-  const result = progressStateSchema.safeParse(data)
+export function validateProgressState(
+  data: unknown,
+): ValidatedProgressState | null {
+  const result = progressStateSchema.safeParse(data);
   if (result.success) {
-    return result.data
+    return result.data;
   }
-  console.error('ProgressState validation failed:', z.treeifyError(result.error))
-  return null
+  console.error(
+    "ProgressState validation failed:",
+    z.treeifyError(result.error),
+  );
+  return null;
 }

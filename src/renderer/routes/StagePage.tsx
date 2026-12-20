@@ -1,35 +1,35 @@
-import { useNavigate } from 'react-router'
-import { useAppStore } from '../stores/appStore'
-import { StageBadge } from '../components/StageBadge'
-import { ConfirmDialog } from '../components/ConfirmDialog'
-import { evaluateProgression } from '../features/training/progressionLogic'
-import { getStageName, getStageDescription } from '../utils/format'
-import { useState } from 'react'
-import type { StageId } from '../../types/domain'
+import { useNavigate } from "react-router";
+import { useAppStore } from "../stores/appStore";
+import { StageBadge } from "../components/StageBadge";
+import { ConfirmDialog } from "../components/ConfirmDialog";
+import { evaluateProgression } from "../features/training/progressionLogic";
+import { getStageName, getStageDescription } from "../utils/format";
+import { useState } from "react";
+import type { StageId } from "../../types/domain";
 
-const ALL_STAGES: readonly StageId[] = ['stage1', 'stage2', 'stage3']
+const ALL_STAGES: readonly StageId[] = ["stage1", "stage2", "stage3"];
 
 export function StagePage(): React.JSX.Element {
-  const navigate = useNavigate()
-  const currentStage = useAppStore((s) => s.currentStage)
-  const logs = useAppStore((s) => s.logs)
-  const changeStage = useAppStore((s) => s.changeStage)
+  const navigate = useNavigate();
+  const currentStage = useAppStore((s) => s.currentStage);
+  const logs = useAppStore((s) => s.logs);
+  const changeStage = useAppStore((s) => s.changeStage);
 
-  const progression = evaluateProgression(currentStage, logs)
-  const [confirmTarget, setConfirmTarget] = useState<StageId | null>(null)
+  const progression = evaluateProgression(currentStage, logs);
+  const [confirmTarget, setConfirmTarget] = useState<StageId | null>(null);
 
   const handleChangeStage = (stage: StageId): void => {
-    if (stage === currentStage) return
-    setConfirmTarget(stage)
-  }
+    if (stage === currentStage) return;
+    setConfirmTarget(stage);
+  };
 
   const doChangeStage = (): void => {
-    if (!confirmTarget) return
+    if (!confirmTarget) return;
     void changeStage(confirmTarget).then(() => {
-      setConfirmTarget(null)
-      void navigate('/')
-    })
-  }
+      setConfirmTarget(null);
+      void navigate("/");
+    });
+  };
 
   return (
     <div className="mx-auto max-w-md space-y-5">
@@ -50,12 +50,13 @@ export function StagePage(): React.JSX.Element {
         {progression.canAdvance && progression.nextStage ? (
           <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
             <p className="font-medium text-emerald-800">
-              🎉 {getStageName(progression.nextStage)} へ進める条件を満たしています
+              🎉 {getStageName(progression.nextStage)}{" "}
+              へ進める条件を満たしています
             </p>
             <button
               onClick={() => {
                 if (progression.nextStage) {
-                  handleChangeStage(progression.nextStage)
+                  handleChangeStage(progression.nextStage);
                 }
               }}
               className="mt-3 w-full rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-600"
@@ -66,9 +67,9 @@ export function StagePage(): React.JSX.Element {
           </div>
         ) : (
           <p className="mt-3 text-sm text-stone-500">
-            {currentStage === 'stage3'
-              ? '現在最終段階です。このまま継続しましょう。'
-              : 'まだ次の段階への条件を満たしていません。'}
+            {currentStage === "stage3"
+              ? "現在最終段階です。このまま継続しましょう。"
+              : "まだ次の段階への条件を満たしていません。"}
           </p>
         )}
 
@@ -77,14 +78,12 @@ export function StagePage(): React.JSX.Element {
           {progression.conditions.map((cond, i) => (
             <li key={i} className="flex items-start gap-2 text-sm">
               <span
-                className={cond.met ? 'text-emerald-500' : 'text-stone-300'}
+                className={cond.met ? "text-emerald-500" : "text-stone-300"}
                 aria-hidden="true"
               >
-                {cond.met ? '✓' : '○'}
+                {cond.met ? "✓" : "○"}
               </span>
-              <span
-                className={cond.met ? 'text-stone-700' : 'text-stone-500'}
-              >
+              <span className={cond.met ? "text-stone-700" : "text-stone-500"}>
                 {cond.label}
               </span>
             </li>
@@ -103,12 +102,14 @@ export function StagePage(): React.JSX.Element {
           {ALL_STAGES.map((stage) => (
             <button
               key={stage}
-              onClick={() => { handleChangeStage(stage) }}
+              onClick={() => {
+                handleChangeStage(stage);
+              }}
               disabled={stage === currentStage}
               className={`w-full rounded-lg border px-4 py-3 text-left text-sm transition-colors ${
                 stage === currentStage
-                  ? 'border-emerald-200 bg-emerald-50 font-medium text-emerald-700'
-                  : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                  ? "border-emerald-200 bg-emerald-50 font-medium text-emerald-700"
+                  : "border-stone-200 text-stone-600 hover:bg-stone-50"
               }`}
               type="button"
             >
@@ -131,12 +132,14 @@ export function StagePage(): React.JSX.Element {
         message={
           confirmTarget
             ? `${getStageName(confirmTarget)} に変更します。次回のメニュー内容が変わります。`
-            : ''
+            : ""
         }
         confirmLabel="変更する"
         onConfirm={doChangeStage}
-        onCancel={() => { setConfirmTarget(null) }}
+        onCancel={() => {
+          setConfirmTarget(null);
+        }}
       />
     </div>
-  )
+  );
 }

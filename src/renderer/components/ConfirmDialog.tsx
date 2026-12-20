@@ -1,44 +1,44 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from "react";
 
 interface ConfirmDialogProps {
-  readonly open: boolean
-  readonly title: string
-  readonly message: string
-  readonly confirmLabel?: string
-  readonly cancelLabel?: string
-  readonly onConfirm: () => void
-  readonly onCancel: () => void
-  readonly variant?: 'default' | 'danger'
+  readonly open: boolean;
+  readonly title: string;
+  readonly message: string;
+  readonly confirmLabel?: string;
+  readonly cancelLabel?: string;
+  readonly onConfirm: () => void;
+  readonly onCancel: () => void;
+  readonly variant?: "default" | "danger";
 }
 
 export function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = '確認',
-  cancelLabel = 'キャンセル',
+  confirmLabel = "確認",
+  cancelLabel = "キャンセル",
   onConfirm,
   onCancel,
-  variant = 'default',
+  variant = "default",
 }: ConfirmDialogProps): React.JSX.Element | null {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
+    const dialog = dialogRef.current;
+    if (!dialog) return;
     if (open && !dialog.open) {
-      dialog.showModal()
+      dialog.showModal();
     } else if (!open && dialog.open) {
-      dialog.close()
+      dialog.close();
     }
-  }, [open])
+  }, [open]);
 
-  if (!open) return null
+  if (!open) return null;
 
   const confirmClass =
-    variant === 'danger'
-      ? 'bg-red-500 hover:bg-red-600 text-white'
-      : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+    variant === "danger"
+      ? "bg-red-500 hover:bg-red-600 text-white"
+      : "bg-emerald-500 hover:bg-emerald-600 text-white";
 
   return (
     <dialog
@@ -67,5 +67,5 @@ export function ConfirmDialog({
         </div>
       </div>
     </dialog>
-  )
+  );
 }
